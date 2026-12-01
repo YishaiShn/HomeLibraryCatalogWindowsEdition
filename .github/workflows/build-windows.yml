@@ -29,3 +29,5 @@ jobs:
           path: |
             dist/HomeLibrary-Setup-*.exe
             dist/HomeLibrary-portable-*.zip
+
+            
