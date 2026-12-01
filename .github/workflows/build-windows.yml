@@ -1,10 +1,16 @@
 # בניית מתקין Windows בענן (GitHub Actions) – למי שאין לו מחשב Windows לבנייה.
 # מעלים את התיקייה למאגר ב-GitHub, ואז: Actions ← Build Windows installer ← Run workflow.
 # בסוף הריצה הקבצים (Setup.exe + zip) מופיעים תחת Artifacts.
+# בהרצה ידנית אפשר לסמן/לבטל "skip_tests" (ברירת מחדל: בלי בדיקות). בהרצה מתגית v* הבדיקות רצות.
 name: Build Windows installer
 
 on:
   workflow_dispatch:
+    inputs:
+      skip_tests:
+        description: "Skip tests (pytest) – build without running tests"
+        type: boolean
+        default: true
   push:
     tags: ["v*"]
 
@@ -22,12 +28,13 @@ jobs:
           if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
       - name: Build
         shell: pwsh
-        run: powershell -NoProfile -ExecutionPolicy Bypass -File packaging\windows\build.ps1
+        run: |
+          $extra = @()
+          if ("${{ inputs.skip_tests }}" -eq "true") { $extra += "-SkipTests" }
+          powershell -NoProfile -ExecutionPolicy Bypass -File packaging\windows\build.ps1 @extra
       - uses: actions/upload-artifact@v4
         with:
           name: HomeLibrary-windows
           path: |
             dist/HomeLibrary-Setup-*.exe
             dist/HomeLibrary-portable-*.zip
-
-            
