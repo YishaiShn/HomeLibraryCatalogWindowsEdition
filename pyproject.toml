@@ -1,0 +1,39 @@
+[project]
+name = "homelib"
+version = "0.1.0"
+description = "קטלוג ספריה ביתית – מהדורת Windows (בלי סנכרון Notion)"
+requires-python = ">=3.12"
+dependencies = [
+    "sqlalchemy>=2.0",
+    "alembic>=1.13",
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "openpyxl>=3.1",
+    "keyring>=25",
+    "Pillow>=10",
+    "pillow-heif>=0.18",  # תמונות HEIC מהטלפון ב"צילום עמוד" (ב-Windows אין sips)
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27"]
+app = ["pywebview>=5.3"]
+build = ["pyinstaller>=6.10", "pyinstaller-hooks-contrib>=2024.8", "pillow>=10"]
+
+[project.scripts]
+homelib = "homelib.cli:main"
+homelib-app = "homelib.shell.app:main"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+homelib = ["storage/migrations/*.py", "storage/migrations/*.mako", "storage/migrations/versions/*.py", "ui_dist/*", "ui_dist/assets/*",
+           "seed/*.csv", "seed/*.md", "seed/publisher_icons/*.svg"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

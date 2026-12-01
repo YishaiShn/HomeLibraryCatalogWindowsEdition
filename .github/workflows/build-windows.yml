@@ -1,0 +1,31 @@
+# בניית מתקין Windows בענן (GitHub Actions) – למי שאין לו מחשב Windows לבנייה.
+# מעלים את התיקייה למאגר ב-GitHub, ואז: Actions ← Build Windows installer ← Run workflow.
+# בסוף הריצה הקבצים (Setup.exe + zip) מופיעים תחת Artifacts.
+name: Build Windows installer
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Inno Setup (if missing)
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
+      - name: Build
+        shell: pwsh
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File packaging\windows\build.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HomeLibrary-windows
+          path: |
+            dist/HomeLibrary-Setup-*.exe
+            dist/HomeLibrary-portable-*.zip

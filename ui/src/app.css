@@ -1,0 +1,27 @@
+/*
+ * app.css – עיצוב כללי: כיוון מימין לשמאל, גופן Windows (Segoe UI) שתומך בעברית ובניקוד,
+ * צבעים (בהיר/כהה לפי מערכת ההפעלה), כפתורים ושדות.
+ */
+:root {
+  --bg: #fbfaf8; --panel: #ffffff; --line: #e4e1dc; --text: #1f1d1a; --muted: #8a857d;
+  --accent: #2f6f5e; --accent-weak: #e3efe9; --danger: #b3362c; --row-hover: #f3f1ed; --sel: #e8f1ee;
+  font-family: "Segoe UI Variable Text", "Segoe UI", Tahoma, Arial, sans-serif; /* גופני Windows עם עברית וניקוד */
+  font-size: 14px; color: var(--text); background: var(--bg);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #1c1b19; --panel: #24231f; --line: #3a3833; --text: #ece9e3; --muted: #9a958c;
+    --accent: #6fb7a1; --accent-weak: #2b3a35; --row-hover: #2c2a26; --sel: #2b3a35; }
+}
+* { box-sizing: border-box; }
+html, body, #app { margin: 0; height: 100%; }
+body { direction: rtl; }
+button { font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+button:hover:not(:disabled) { background: var(--row-hover); }
+button:disabled { opacity: .4; cursor: default; }
+button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+input, select, textarea { font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 6px; padding: 4px 8px; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent-weak); border-color: var(--accent); }
+.muted { color: var(--muted); }
+.ltr { direction: ltr; unicode-bidi: isolate; }
